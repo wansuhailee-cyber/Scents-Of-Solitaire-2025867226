@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Scents Of Solitaire - Home & Events</title>
+    <style>
+        /* --- General Reset & Fonts --- */
+        @import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600&family=Playfair+Display:ital,wght@0,400;0,600;1,400&display=swap');
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Playfair Display', serif;
+            background-color: #4a2834; /* Rich dark wine background */
+            color: #333;
+            display: flex;
+            justify-content: center;
+            padding: 20px 0;
+        }
+
+        /* --- Main Container Layout --- */
+        .page-container {
+            width: 100%;
+            max-width: 800px;
+            
+            background-color: #4a2834; /* Rich dark wine background */
+            
+        }
+
+        /* --- Header / Top Bar --- */
+        header {
+            background-color: #cccccc; /* Light grey header background */
+            padding: 10px 40px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: relative;
+           
+        }
+
+        .brand-logo {
+            height: 100px;
+            width: auto;
+            object-fit: contain;
+        }
+
+        .brand-title {
+            font-family: 'Playfair Display', serif;
+            font-style: italic;
+            font-size: 2rem;
+            color: #000;
+            text-align: center;
+            flex-grow: 1;
+        }
+
+        .cart-icon {
+            width: 35px;
+            height: 35px;
+            cursor: pointer;
+            transition: transform 0.2s ease;
+        }
+        .cart-icon:hover {
+            transform: scale(1.1);
+        }
+
+        /* --- Navigation Sub-bar --- */
+        nav {
+            padding: 15px 30px;
+            display: flex;
+            gap: 30px;
+        }
+
+        nav a {
+            color: #ffffff;
+            text-decoration: none;
+            font-family: 'Cinzel', serif;
+            font-size: 1.1rem;
+            letter-spacing: 1px;
+            transition: color 0.3s ease, transform 0.3s ease;
+        }
+
+        nav a:hover {
+            color: #d4af37;
+            transform: translateY(-2px);
+        }
+
+        /* --- Main Event Feature Section --- */
+        .main-content {
+            padding: 0 30px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .banner-container {
+            width: 100%;
+            border: 4px solid #1e90ff; /* Vivid blue border */
+            position: relative;
+            overflow: hidden;
+            cursor: pointer;
+            background-color: #000;
+            transition: transform 0.3s cubic-bezier(0.25, 1, 0.5, 1), box-shadow 0.3s ease;
+        }
+
+        .banner-container:hover {
+            box-shadow: 0 0 25px rgba(30, 144, 255, 0.7);
+        }
+
+        .banner-img {
+            width: 100%;
+            display: block;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+        }
+
+        /* --- Tagline --- */
+        .tagline {
+            color: #ffffff;
+            font-size: 1.4rem;
+            margin: 25px 0;
+            text-align: center;
+            letter-spacing: 1px;
+            word-spacing: 3px;
+        }
+
+        /* --- Grid Section for Feature Cards --- */
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 20px;
+            width: 100%;
+            padding: 0 10px 40px 10px;
+        }
+
+        .card {
+            background-color: #ffffff;
+            padding: 20px 15px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+            min-height: 260px;
+            cursor: pointer;
+            border: 2px solid transparent;
+            transition: transform 0.3s cubic-bezier(0.25, 1, 0.5, 1), box-shadow 0.3s ease, border-color 0.3s ease;
+        }
+
+        .card:hover {
+            border-color: #4a2834;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.3);
+        }
+
+        .card h3 {
+            font-family: Arial, sans-serif;
+            font-size: 1.2rem;
+            color: #000;
+            margin-bottom: 15px;
+            font-weight: normal;
+        }
+
+        .card-icon {
+            width: 60px;
+            height: 60px;
+            margin-bottom: 20px;
+            object-fit: contain;
+            transition: transform 0.3s ease;
+        }
+
+        .card:hover .card-icon {
+            transform: rotate(5deg) scale(1.1);
+        }
+
+        .card p {
+            font-size: 0.95rem;
+            line-height: 1.4;
+            color: #111;
+            font-family: 'Playfair Display', serif;
+        }
+
+        /* --- Responsive Design adjustment --- */
+        @media (max-width: 600px) {
+            .features-grid {
+                grid-template-columns: 1fr;
+            }
+            nav {
+                justify-content: center;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="page-container">
+        
+        <!-- Header Section -->
+        <header>
+            <!-- Your New Logo Linked Here -->
+            <img src="c:\Users\wansu\OneDrive\Documents\Website\img\Home and Event page\Gemini_Generated_Image_6yw3bb6yw3bb6yw3-removebg-preview.png" alt="Scents of Solitaire Logo" class="brand-logo">
+            
+            <div class="brand-title">Scents Of Solitaire</div>
+            
+            <!-- Cart Icon SVG -->
+            <svg class="cart-icon" viewBox="0 0 24 24" fill="none" stroke="#000" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="9" cy="21" r="1"></circle>
+                <circle cx="20" cy="21" r="1"></circle>
+                <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"></path>
+            </svg>
+        </header>
+
+        <!-- Navigation Bar -->
+        <nav>
+            <a href="about.html">ABOUT US</a>
+            <a href="fragrance.html">FRAGRANCE</a>
+            <a href="checkout.html">CHECKOUT</a>
+        </nav>
+
+        <!-- Main Content Body -->
+        <main class="main-content">
+            
+            <!-- Fragrance Festival Event Banner -->
+            <div class="banner-container" id="eventBanner">
+                <!-- Linked to your newly uploaded event image asset -->
+                <img src="c:\Users\wansu\OneDrive\Documents\Website\img\Home and Event page\Gemini_Generated_Image_rn2a7srn2a7srn2a.png" alt="Fragrance Festival Malaysia" class="banner-img" id="bannerImg">
+            </div>
+
+            <!-- Central Tagline Divider -->
+            <div class="tagline">
+                Discover . Experience . Connect
+            </div>
+
+            <!-- Interactive Lower Grid Features -->
+            <div class="features-grid">
+                
+                <!-- Card 1 -->
+                <div class="card interactive-card">
+                    <h3></h3>
+                    <svg class="card-icon" viewBox="0 0 24 24" fill="none" stroke="#000" stroke-width="2">
+                        <circle cx="11" cy="11" r="8"></circle>
+                        <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+                    </svg>
+                    <p>Explore the new fragrance around the world.</p>
+                </div>
+
+                <!-- Card 2 -->
+                <div class="card interactive-card">
+                    <h3></h3>
+                    <svg class="card-icon" viewBox="0 0 24 24" fill="none" stroke="#000" stroke-width="2">
+                        <circle cx="12" cy="12" r="10"></circle>
+                        <path d="M2 12h20"></path>
+                        <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path>
+                    </svg>
+                    <p>Workshops, launches and immersive scent experiences.</p>
+                </div>
+
+                <!-- Card 3 -->
+                <div class="card interactive-card">
+                    <h3></h3>
+                    <svg class="card-icon" viewBox="0 0 24 24" fill="none" stroke="#000" stroke-width="2">
+                        <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
+                        <circle cx="9" cy="7" r="4"></circle>
+                        <path d="M23 21v-2a4 4 0 0 0-3-3.87"></path>
+                        <path d="M16 3.13a4 4 0 0 1 0 7.75"></path>
+                    </svg>
+                    <p>Meet creators, experts and fellow fragrance enthusiasts.</p>
+                </div>
+
+            </div>
+        </main>
+    </div>
+
+    <!-- --- JavaScript Mouse Track Active Effects --- -->
+    <script>
+        // 1. Dynamic 3D tilt tracking for the Main Festival Banner
+        const banner = document.getElementById('eventBanner');
+        const img = document.getElementById('bannerImg');
+
+        banner.addEventListener('mousemove', (e) => {
+            const rect = banner.getBoundingClientRect();
+            const x = e.clientX - rect.left; 
+            const y = e.clientY - rect.top; 
+            
+            const xc = rect.width / 2;
+            const yc = rect.height / 2;
+            const tiltX = (yc - y) / 14;
+            const tiltY = (x - xc) / 14;
+
+            banner.style.transform = `perspective(1000px) rotateX(${tiltX}deg) rotateY(${tiltY}deg) scale(1.02)`;
+            img.style.transform = `scale(1.03)`;
+        });
+
+        banner.addEventListener('mouseleave', () => {
+            banner.style.transform = `perspective(1000px) rotateX(0deg) rotateY(0deg) scale(1)`;
+            img.style.transform = `scale(1)`;
+        });
+
+        // 2. Micro-translation mouse track tracking for info blocks
+        const cards = document.querySelectorAll('.interactive-card');
+
+        cards.forEach(card => {
+            card.addEventListener('mousemove', (e) => {
+                const rect = card.getBoundingClientRect();
+                const x = e.clientX - rect.left;
+                const y = e.clientY - rect.top;
+                
+                const xc = rect.width / 2;
+                const yc = rect.height / 2;
+                const moveX = (x - xc) / 8;
+                const moveY = (y - yc) / 8;
+
+                card.style.transform = `translate(${moveX}px, ${moveY}px) scale(1.04)`;
+            });
+
+            card.addEventListener('mouseleave', () => {
+                card.style.transform = `translate(0px, 0px) scale(1)`;
+            });
+        });
+    </script>
+</body>
+</html>

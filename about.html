@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>About Us - Scents Of Solitaire</title>
+    <style>
+        /* --- Import Classic Branding Fonts --- */
+        @import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600&family=Playfair+Display:ital,wght@0,400;0,600;1,400&display=swap');
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            /* Exact dark plum background color extracted from your image */
+            background-color: #422630;
+            color: #ffffff;
+            font-family: 'Playfair Display', serif;
+            overflow-x: hidden;
+            padding-bottom: 60px;
+        }
+
+        /* --- Top Navigation Header Bar Layout --- */
+        .main-header {
+            background-color: #d6d6d6; /* Light grey navigation container background */
+            display: flex;
+            flex-direction: column;
+            width: 100%;
+            border-bottom: 2px solid #221218;
+        }
+
+        .header-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 10px 40px;
+            position: relative;
+        }
+
+        .logo-container {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .logo-img {
+            height: 100px;
+            width: auto;
+            object-fit: contain;
+        }
+
+        .brand-title {
+            font-family: 'Playfair Display', serif;
+            font-style: italic;
+            font-size: 2rem;
+            color: #111111;
+            font-weight: 400;
+        }
+
+        .cart-icon {
+            width: 35px;
+            height: 35px;
+            cursor: pointer;
+        }
+
+        /* --- Navigation Links --- */
+        .header-nav {
+            background-color: #422630; /* Matches body background precisely */
+            padding: 15px 40px;
+            display: flex;
+            gap: 35px;
+        }
+
+        .header-nav a {
+            color: #ffffff;
+            text-decoration: none;
+            font-family: 'Cinzel', serif;
+            font-size: 1.1rem;
+            letter-spacing: 1.5px;
+            font-weight: 500;
+            transition: opacity 0.3s;
+        }
+
+        .header-nav a:hover {
+            opacity: 0.8;
+        }
+
+        /* --- Page Grid Wrapper Content Layout --- */
+        .content-container {
+            max-width: 1100px;
+            margin: 40px auto;
+            padding: 0 20px;
+            display: flex;
+            flex-direction: column;
+            gap: 40px;
+        }
+
+        /* --- Top Main Section (Interactive Hero Banner) --- */
+        .hero-section {
+            position: relative;
+            width: 100%;
+            height: 550px;
+            border-radius: 4px;
+            overflow: hidden;
+            transition: transform 0.2s ease-out;
+        }
+
+        .hero-bg-img {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: url('about-hero.jpg');
+            background-size: cover;
+            background-position: center;
+            z-index: 1;
+        }
+
+        .hero-overlay-card {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            z-index: 2;
+            width: 90%;
+            height: 90%;
+            border: 3px solid #d4af37; /* The exact gold frame borders */
+            background: rgba(0, 0, 0, 0.45);
+            backdrop-filter: blur(3px);
+            -webkit-backdrop-filter: blur(3px);
+            padding: 40px 40px;
+            text-align: center;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .hero-overlay-card h2 {
+            font-size: 3.2rem;
+            font-family: 'Playfair Display', serif;
+            text-transform: uppercase;
+            font-weight: 400;
+            letter-spacing: 2px;
+            margin-bottom: 20px;
+        }
+
+        .hero-overlay-card p {
+            font-size: 1.05rem;
+            line-height: 1.6;
+            margin-bottom: 15px;
+            max-width: 520px;
+        }
+
+        .hero-overlay-card p:last-child {
+            margin-bottom: 0;
+        }
+
+        /* --- Lower Frames Layout Blocks (Grid Structure) --- */
+        .section-label {
+            font-family: 'Cinzel', serif;
+            font-size: 1.3rem;
+            color: rgba(255,255,255,0.4);
+            margin-bottom: 10px;
+            letter-spacing: 1px;
+        }
+
+        .split-row {
+            display: flex;
+            gap: 30px;
+            align-items: stretch;
+            transition: transform 0.2s ease-out;
+        }
+
+        .row-image-box {
+            flex: 1;
+            height: 320px;
+            border-radius: 4px;
+            overflow: hidden;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.3);
+        }
+
+        .row-image-box img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        /* Exact Lavender/Light Lilac card container color from screenshot */
+        .row-text-card {
+            flex: 1.2;
+            background-color: #e5d7f7; 
+            color: #000000;
+            padding: 40px;
+            border-radius: 4px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.3);
+        }
+
+        .row-text-card h3 {
+            font-size: 2.2rem;
+            font-family: 'Playfair Display', serif;
+            font-weight: 600;
+            margin-bottom: 15px;
+            font-style: italic;
+        }
+
+        .row-text-card p {
+            font-size: 1.2rem;
+            line-height: 1.6;
+        }
+
+        /* --- Responsive Viewports Media Queries --- */
+        @media (max-width: 768px) {
+            .split-row {
+                flex-direction: column;
+            }
+            .hero-overlay-card h2 {
+                font-size: 2rem;
+            }
+            .hero-overlay-card p {
+                font-size: 0.9rem;
+            }
+            .hero-section {
+                height: 650px;
+            }
+            .brand-title {
+                font-size: 1.4rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- --- Header Navigation Frame Components --- -->
+    <header class="main-header">
+        <div class="header-top">
+            <div class="logo-container">
+                <img src="c:\Users\wansu\OneDrive\Documents\Website\img\About us page\Gemini_Generated_Image_6yw3bb6yw3bb6yw3-removebg-preview.png" alt="Logo" class="logo-img">
+                <span class="brand-title">Scents Of Solitaire</span>
+            </div>
+            <!-- Cart Icon Line Art SVG graphic perfectly matching the shape -->
+            <svg class="cart-icon" viewBox="0 0 24 24" fill="none" stroke="#111111" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="9" cy="21" r="1"></circle>
+                <circle cx="20" cy="21" r="1"></circle>
+                <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"></path>
+            </svg>
+        </div>
+        <!-- Inside your about.html navigation bar -->
+<nav class="header-nav">
+            <a href="index.html">ABOUT US</a>
+            <a href="index.html#fragrance">FRAGRANCE</a>
+            <a href="checkout.html">CHECKOUT</a>
+        </nav>
+    </header>
+
+    <!-- --- Main Layout Page Containers --- -->
+    <main class="content-container">
+
+        <!-- Top About Main Image Box Section -->
+        <section class="hero-section" id="heroInteraction animate-move"> 
+            <img src="c:\Users\wansu\Downloads\LWF_0250.JPG-scaled-1.jpeg" alt="About Us Image">
+            <div class="c:\Users\wansu\OneDrive\Documents\Website\img\About us page\Gemini_Generated_Image_6zwixh6zwixh6zwi.png"></div>
+                <div class="hero-overlay-card">
+                <h2>About Us</h2>
+                <p>Welcome to Scents Of Solitaire. We believe that a fragrance is more than a simple aroma. It is an invisible portrait, a captured memory, a silent storyteller that belongs uniquely to you.</p>
+                <p>Our journey began with a singular passion to create distinct, luxurious scents that evoke the profound beauty found in solitary moments. Like a solitaire diamond, we believe your scent should be a singular statement of elegance and individuality.</p>
+                <p>Every fragrance we craft is an exploration and an intimate blend of the finest ingredients sourced globally, yet blended here in Malaysia. We focus on complexity and longevity, ensuring that each bottle tells a story that unfolds gently throughout your day, connecting you back to yourself.</p>
+                <p>We don't just blend perfumes but we create olfactory experiences designed to inspire confidence, invoke peace, or remind you of who you truly are.</p>
+            </div>
+        </section>
+
+        <!-- Frame 1 Section Component Layout -->
+        <div>
+            <div class="section-label">Frame 1</div>
+            <section class="split-row animate-move">
+                <div class="row-image-box">
+                    <img src="c:\Users\wansu\OneDrive\Documents\Website\img\About us page\images.jpg" alt="Exhibition crowd trying fragrances">
+                </div>
+                <div class="row-text-card">
+                    <h3>Our Vision</h3>
+                    <p>To redefine luxury perfumery. We strive to be a leading Malaysian fragrance house celebrated globally for crafting unique, diamond-grade signature scents.</p>
+                </div>
+            </section>
+        </div>
+
+        <!-- Frame 2 Section Component Layout -->
+        <div>
+            <div class="section-label">Frame 2</div>
+            <section class="split-row animate-move" style="flex-direction: row-reverse;">
+                <div class="row-image-box">
+                    <img src="c:\Users\wansu\OneDrive\Documents\Website\img\About us page\LWF_0034.JPG-scaled-1.jpeg" alt="Exhibition booths crowd layout">
+                </div>
+                <div class="row-text-card">
+                    <h3>Our Mission</h3>
+                    <p>To empower your identity. We blend distinct, luxurious, and long-lasting fragrances in Malaysia that serve as your personal, silent storyteller, invoking true confidence.</p>
+                </div>
+            </section>
+        </div>
+
+    </main>
+
+    <!-- --- Interactive Mouse Micro-Movement Animation Script --- -->
+    <script>
+        document.addEventListener('mousemove', (e) => {
+            const amountX = (window.innerWidth / 2 - e.clientX) * 0.02;
+            const amountY = (window.innerHeight / 2 - e.clientY) * 0.02;
+            
+            // Apply slight physical translation movement to elements tagged to active tracking
+            const movingElements = document.querySelectorAll('.animate-move, .hero-section');
+            movingElements.forEach((el) => {
+                el.style.transform = `translate(${amountX}px, ${amountY}px)`;
+            });
+        });
+    </script>
+</body>
+</html>
